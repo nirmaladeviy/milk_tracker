@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#359be8">
+  <meta name="description" content="Installable daily household milk tracker with offline support, payments, monthly calendar, and CSV export.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Milk Tracker">
+  <title>My Milk Tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <!-- Top Floating Controls -->
+  <header class="top-controls">
+    <div class="top-controls-left">
+      <button id="backHomeBtn" type="button" class="pill-btn back-btn" hidden>
+        <span aria-hidden="true">←</span> Bottle Home
+      </button>
+      <span id="offlineBadge" class="status-badge" hidden>Offline</span>
+    </div>
+    <div class="top-controls-right">
+      <button id="installBtn" type="button" class="pill-btn install-btn" hidden>Install App</button>
+      <button id="openSettingsBtn" type="button" class="circle-icon-btn" aria-label="Tracker settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.25c-4.14 0-7.5 2.02-7.5 4.5 0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25 0-2.48-3.36-4.5-7.5-4.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== MILK BOTTLE DASHBOARD (HOME) ==================== -->
+    <section id="view-dashboard" class="dashboard-stage" aria-label="My Milk Tracker dashboard">
+      <div class="bottle-wrapper">
+        <!-- Flying milk drops flanking bottle shoulders -->
+        <svg class="shoulder-drops" viewBox="0 0 460 150" aria-hidden="true">
+          <path d="M44 76 C22 52 14 34 26 24 C38 14 54 34 52 66 Z" fill="#ffffff" opacity="0.95"/>
+          <circle cx="24" cy="100" r="8" fill="#ffffff" opacity="0.9"/>
+          <circle cx="52" cy="110" r="5" fill="#ffffff" opacity="0.85"/>
+
+          <path d="M416 76 C438 52 446 34 434 24 C422 14 406 34 408 66 Z" fill="#ffffff" opacity="0.95"/>
+          <circle cx="436" cy="100" r="8" fill="#ffffff" opacity="0.9"/>
+          <circle cx="408" cy="110" r="5" fill="#ffffff" opacity="0.85"/>
+        </svg>
+
+        <!-- Blue Gingham Cloth Cap + Twine + Cow Tag -->
+        <div class="bottle-cap-wrap" aria-hidden="true">
+          <div class="gingham-cap">
+            <div class="cap-pleats"></div>
+          </div>
+          <div class="cap-ruffle"></div>
+          <svg class="twine-tag-svg" viewBox="0 0 280 112" aria-hidden="true">
+            <!-- Twine wrap around neck -->
+            <path d="M36 14 Q140 28 244 14" stroke="#d4ab73" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <path d="M36 20 Q140 34 244 20" stroke="#b98b51" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <!-- Twine bow loops & tails -->
+            <path d="M138 22 C112 6 96 18 116 28 C126 32 134 26 138 22 Z" fill="none" stroke="#c89a5f" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M142 22 C168 6 184 18 164 28 C154 32 146 26 142 22 Z" fill="none" stroke="#c89a5f" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M138 24 Q122 48 112 60" stroke="#c89a5f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M143 24 Q158 46 164 56" stroke="#c89a5f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Kraft cow tag hanging off right-center -->
+            <g transform="translate(154, 24) rotate(13)">
+              <path d="M12 0 L38 0 L50 14 L50 62 Q50 68 44 68 L6 68 Q0 68 0 62 L0 14 Z" fill="#edd3a7" stroke="#c5a16e" stroke-width="2"/>
+              <circle cx="25" cy="11" r="3.5" fill="#9a7241"/>
+              <!-- Cute cow face doodle -->
+              <ellipse cx="14" cy="30" rx="5" ry="3.5" transform="rotate(-20 14 30)" fill="#2e2b27"/>
+              <ellipse cx="36" cy="30" rx="5" ry="3.5" transform="rotate(20 36 30)" fill="#2e2b27"/>
+              <path d="M15 24 Q25 18 35 24 L37 42 Q37 52 25 52 Q13 52 13 42 Z" fill="#fffaf0" stroke="#2e2b27" stroke-width="2"/>
+              <ellipse cx="25" cy="46" rx="9" ry="6" fill="#f3b7b2" stroke="#2e2b27" stroke-width="1.6"/>
+              <circle cx="21" cy="34" r="1.8" fill="#2e2b27"/>
+              <circle cx="29" cy="34" r="1.8" fill="#2e2b27"/>
+              <circle cx="22" cy="46" r="1.2" fill="#2e2b27"/>
+              <circle cx="28" cy="46" r="1.2" fill="#2e2b27"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Milk Bottle Body -->
+        <div class="milk-bottle">
+          <div class="bottle-shine-left" aria-hidden="true"></div>
+          <div class="bottle-shine-right" aria-hidden="true"></div>
+
+          <!-- Brand Logo inside bottle neck/shoulder -->
+          <div class="bottle-brand">
+            <div class="brand-lockup">
+              <svg class="mini-bottle-logo" viewBox="0 0 40 52" width="32" height="42" aria-hidden="true">
+                <rect x="13" y="2" width="14" height="6" rx="2.5" fill="#0862b8"/>
+                <path d="M14 9 H26 L32 20 V45 A5 5 0 0 1 27 50 H13 A5 5 0 0 1 8 45 V20 Z" fill="#ffffff" stroke="#0862b8" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M10 31 Q15 27 20 31 T30 31 V44 A3 3 0 0 1 27 47 H13 A3 3 0 0 1 10 44 Z" fill="#bfe4ff"/>
+              </svg>
+              <span class="brand-my">My</span>
+            </div>
+            <h1 class="brand-title">Milk Tracker</h1>
+            <!-- Creamy Milk Splash Ribbon under title -->
+            <svg class="title-splash-ribbon" viewBox="0 0 360 44" aria-hidden="true">
+              <path d="M14 14 Q45 32 105 26 Q180 42 255 26 Q315 32 346 14 Q324 38 265 34 Q180 48 95 34 Q36 38 14 14 Z" fill="#ffffff"/>
+              <path d="M72 28 Q180 40 288 28" stroke="#0862b8" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="24" cy="10" r="4" fill="#ffffff"/>
+              <circle cx="336" cy="10" r="4" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <!-- Compact live monthly glance pill -->
+          <div class="bottle-live-glance" aria-live="polite">
+            <span id="dashMonthLitres">0.00 L</span>
+            <span aria-hidden="true">·</span>
+            <span id="dashMonthBill">₹0</span>
+            <span aria-hidden="true">·</span>
+            <strong id="dashMonthBalance">₹0 due</strong>
+          </div>
+
+          <!-- 6 Pastel Action Tiles (3x2 Grid) -->
+          <nav class="tile-grid" aria-label="Dashboard actions">
+            <button type="button" class="dash-tile tile-add" data-open-view="add">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <path d="M10 35 Q18 22 28 30 Q38 22 46 35 Q36 44 28 42 Q20 44 10 35 Z" fill="#ffffff" opacity="0.92"/>
+                  <circle cx="28" cy="24" r="15" fill="#0b5fb5"/>
+                  <path d="M28 16 V32 M20 24 H36" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="tile-label">Add Milk<br>Entry</span>
+            </button>
+
+            <button type="button" class="dash-tile tile-recent" data-open-view="recent">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <rect x="10" y="13" width="36" height="32" rx="6" fill="none" stroke="#163e6c" stroke-width="3"/>
+                  <path d="M10 23 H46 M20 8 V16 M36 8 V16" stroke="#163e6c" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#163e6c">
+                    <rect x="17" y="28" width="5" height="4" rx="1"/>
+                    <rect x="25.5" y="28" width="5" height="4" rx="1"/>
+                    <rect x="34" y="28" width="5" height="4" rx="1"/>
+                    <rect x="17" y="35" width="5" height="4" rx="1"/>
+                    <rect x="25.5" y="35" width="5" height="4" rx="1"/>
+                    <rect x="34" y="35" width="5" height="4" rx="1"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="tile-label">Recent<br>Entries</span>
+            </button>
+
+            <button type="button" class="dash-tile tile-monthly" data-open-view="monthly">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <rect x="9" y="13" width="32" height="30" rx="5" fill="none" stroke="#163e6c" stroke-width="3"/>
+                  <path d="M9 22 H41 M18 8 V15 M32 8 V15" stroke="#163e6c" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#163e6c">
+                    <rect x="15" y="27" width="4" height="4" rx="1"/>
+                    <rect x="23" y="27" width="4" height="4" rx="1"/>
+                    <rect x="15" y="34" width="4" height="4" rx="1"/>
+                  </g>
+                  <circle cx="37" cy="36" r="8" fill="#e6ddff" stroke="#163e6c" stroke-width="3"/>
+                  <path d="M43 42 L49 48" stroke="#163e6c" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="tile-label">Monthly<br>Entries</span>
+            </button>
+
+            <button type="button" class="dash-tile tile-payments" data-open-view="payments">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <path d="M12 18 L34 11 L38 18" fill="none" stroke="#0c4d4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="10" y="18" width="36" height="26" rx="6" fill="none" stroke="#0c4d4a" stroke-width="3"/>
+                  <path d="M35 27 H46 V35 H35 A4 4 0 0 1 35 27 Z" fill="#b7edd0" stroke="#0c4d4a" stroke-width="2.5"/>
+                  <circle cx="36" cy="31" r="1.8" fill="#0c4d4a"/>
+                  <text x="23" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#0c4d4a" data-currency-svg="true">₹</text>
+                </svg>
+              </span>
+              <span class="tile-label">Payments</span>
+            </button>
+
+            <button type="button" class="dash-tile tile-summary" data-open-view="summary">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <rect x="11" y="33" width="7" height="12" rx="2" fill="#7c2069"/>
+                  <rect x="23" y="26" width="7" height="19" rx="2" fill="#7c2069"/>
+                  <rect x="35" y="19" width="7" height="26" rx="2" fill="#7c2069"/>
+                  <path d="M11 26 L23 19 L31 22 L43 11" fill="none" stroke="#7c2069" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36 11 H43 V18" fill="none" stroke="#7c2069" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="tile-label">Summary</span>
+            </button>
+
+            <button type="button" class="dash-tile tile-export" id="dashExportTile">
+              <span class="tile-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="44" height="44">
+                  <path d="M28 11 V33 M19 25 L28 34 L37 25" fill="none" stroke="#0c4c8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 34 V41 A4 4 0 0 0 16 45 H40 A4 4 0 0 0 44 41 V34" fill="none" stroke="#0c4c8a" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="tile-label">Export<br>Report</span>
+            </button>
+          </nav>
+
+          <!-- Milk Rate Pill Bar -->
+          <button type="button" class="rate-pill-bar" id="dashRateBtn" aria-label="Change milk rate in settings">
+            <span class="rate-splash-badge" aria-hidden="true">
+              <svg viewBox="0 0 42 36" width="32" height="28">
+                <path d="M5 24 Q10 10 14 20 Q21 4 27 20 Q32 10 37 24 Q30 33 21 33 Q12 33 5 24 Z" fill="#ffffff" stroke="#b9e2ff" stroke-width="1.5"/>
+                <circle cx="11" cy="9" r="2.2" fill="#ffffff"/>
+                <circle cx="31" cy="9" r="2.2" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="rate-label">Milk Rate</span>
+            <span class="rate-value-pill" id="dashRatePill">₹50 / Litre</span>
+          </button>
+
+          <!-- Bottom Bottle Meadow Strip: Pitcher, Glass, Daisies & Little Cow -->
+          <div class="bottle-bottom-scene" aria-hidden="true">
+            <svg viewBox="0 0 400 104" width="100%" height="100%">
+              <path d="M0 78 Q100 54 200 72 T400 66 L400 104 L0 104 Z" fill="#6cc03b"/>
+              <path d="M0 86 Q120 70 240 84 T400 80 L400 104 L0 104 Z" fill="#4f9f26"/>
+
+              <!-- Glass Milk Pitcher -->
+              <g transform="translate(36, 16)">
+                <path d="M12 12 C2 16 2 44 12 46" fill="none" stroke="#9ec9e8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M12 8 H54 L50 64 Q50 70 43 70 H21 Q14 70 14 64 Z" fill="#e9f6ff" fill-opacity="0.72" stroke="#9ac8e8" stroke-width="2.2"/>
+                <path d="M15 26 Q33 22 50 26 L48 63 Q48 68 42 68 H22 Q16 68 16 63 Z" fill="#ffffff"/>
+                <ellipse cx="33" cy="26" rx="17" ry="4" fill="#f1f8ff"/>
+              </g>
+
+              <!-- Glass of Milk -->
+              <g transform="translate(108, 36)">
+                <path d="M4 4 H36 L33 48 Q33 52 28 52 H12 Q7 52 7 48 Z" fill="#e9f6ff" fill-opacity="0.75" stroke="#9ac8e8" stroke-width="2"/>
+                <path d="M6 16 Q20 14 34 16 L31 47 Q31 50 27 50 H13 Q9 50 9 47 Z" fill="#ffffff"/>
+              </g>
+
+              <!-- White Daisies -->
+              <g transform="translate(94, 78)">
+                <circle cx="0" cy="-6" r="4" fill="#ffffff"/>
+                <circle cx="6" cy="-2" r="4" fill="#ffffff"/>
+                <circle cx="4" cy="5" r="4" fill="#ffffff"/>
+                <circle cx="-4" cy="5" r="4" fill="#ffffff"/>
+                <circle cx="-6" cy="-2" r="4" fill="#ffffff"/>
+                <circle cx="0" cy="0" r="3.5" fill="#f7c834"/>
+              </g>
+              <g transform="translate(210, 84) scale(0.82)">
+                <circle cx="0" cy="-6" r="4" fill="#ffffff"/>
+                <circle cx="6" cy="-2" r="4" fill="#ffffff"/>
+                <circle cx="4" cy="5" r="4" fill="#ffffff"/>
+                <circle cx="-4" cy="5" r="4" fill="#ffffff"/>
+                <circle cx="-6" cy="-2" r="4" fill="#ffffff"/>
+                <circle cx="0" cy="0" r="3.5" fill="#f7c834"/>
+              </g>
+
+              <!-- Cute Spotted Dairy Cow -->
+              <g transform="translate(274, 24)">
+                <!-- Legs -->
+                <rect x="20" y="42" width="6" height="20" rx="2" fill="#f7f7f5"/>
+                <rect x="30" y="44" width="6" height="18" rx="2" fill="#e4e4e0"/>
+                <rect x="54" y="44" width="6" height="18" rx="2" fill="#e4e4e0"/>
+                <rect x="64" y="42" width="6" height="20" rx="2" fill="#f7f7f5"/>
+                <!-- Tail -->
+                <path d="M74 28 Q84 36 80 48" stroke="#31353a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Body -->
+                <rect x="16" y="18" width="60" height="30" rx="14" fill="#ffffff"/>
+                <ellipse cx="42" cy="28" rx="10" ry="7" fill="#2c3138"/>
+                <ellipse cx="62" cy="34" rx="7" ry="6" fill="#2c3138"/>
+                <!-- Head -->
+                <rect x="2" y="10" width="24" height="22" rx="9" fill="#ffffff"/>
+                <path d="M2 12 Q8 6 16 12 L16 20 H2 Z" fill="#2c3138"/>
+                <ellipse cx="11" cy="29" rx="8" ry="5" fill="#f7beb8"/>
+                <circle cx="10" cy="18" r="2" fill="#1e2228"/>
+                <circle cx="19" cy="18" r="2" fill="#1e2228"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="iosInstallHint" class="panel ios-hint" hidden>
+        <strong>Install on iPhone / iPad:</strong> Tap Share in Safari, then choose <em>Add to Home Screen</em> to use My Milk Tracker offline.
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEWS WORKSPACE ==================== -->
+    <section id="view-workspace" class="workspace-stage" hidden aria-label="Tracker workspace">
+      <nav class="subview-tabs" aria-label="Quick section switch">
+        <button type="button" class="subtab-btn" data-open-view="add">Add Milk</button>
+        <button type="button" class="subtab-btn" data-open-view="recent">Recent</button>
+        <button type="button" class="subtab-btn" data-open-view="monthly">Monthly</button>
+        <button type="button" class="subtab-btn" data-open-view="payments">Payments</button>
+        <button type="button" class="subtab-btn" data-open-view="summary">Summary</button>
+      </nav>
+
+      <!-- Add Milk Entry -->
+      <section id="subview-add" class="subview-panel" hidden>
+        <div class="panel">
+          <h2>Add milk purchase</h2>
+          <form id="milkForm" novalidate>
+            <div class="field">
+              <label for="milkDate">Date <span aria-hidden="true">*</span></label>
+              <input id="milkDate" name="date" type="date" required data-error="milkDateError">
+              <div id="milkDateError" class="error-msg">
+                <span role="img" aria-label="Error">⚠️</span> Choose a valid date.
+              </div>
+            </div>
+
+            <fieldset class="segmented-fieldset">
+              <legend>Session</legend>
+              <div class="segmented-group">
+                <div class="segmented-option">
+                  <input type="radio" id="sessionMorning" name="session" value="Morning" checked>
+                  <label for="sessionMorning">Morning</label>
+                </div>
+                <div class="segmented-option">
+                  <input type="radio" id="sessionEvening" name="session" value="Evening">
+                  <label for="sessionEvening">Evening</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="quantity">Quantity (litres) <span aria-hidden="true">*</span></label>
+              <span id="quantityHint" class="hint">Enter 0 if skipped. Tap a quick preset or type any amount.</span>
+              <div id="milkPresets" class="chip-row" aria-label="Quick quantity presets"></div>
+              <input id="quantity" name="quantity" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 1 or 0.5" required enterkeyhint="done" aria-describedby="quantityHint" data-error="quantityError">
+              <div id="quantityError" class="error-msg">
+                <span role="img" aria-label="Error">⚠️</span> Enter a valid quantity of 0 litres or more.
+              </div>
+            </div>
+
+            <div class="preview-bar" aria-live="polite">
+              <span id="milkRateInfo">Rate: ₹50 / L</span>
+              <strong id="milkAmountPreview">Amount: ₹0</strong>
+            </div>
+
+            <button type="submit" class="primary-btn full-width">Save milk entry</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Recent Milk Entries -->
+      <section id="subview-recent" class="subview-panel" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Recent milk entries</h2>
+            <span class="pill" id="recentMilkCount">0 days</span>
+          </div>
+          <div id="recentMilk" class="empty">No entries yet.</div>
+        </div>
+      </section>
+
+      <!-- Monthly Entries & Calendar -->
+      <section id="subview-monthly" class="subview-panel" hidden>
+        <div class="panel-stack">
+          <div class="panel">
+            <h2>Choose month</h2>
+            <div class="month-picker-row">
+              <button type="button" id="prevMonthBtn" class="secondary icon-btn" aria-label="Previous month" title="Previous month">◀</button>
+              <div class="field month-input-wrap">
+                <label for="reportMonth" class="visually-hidden">Choose month</label>
+                <input id="reportMonth" name="reportMonth" type="month">
+              </div>
+              <button type="button" id="nextMonthBtn" class="secondary icon-btn" aria-label="Next month" title="Next month">▶</button>
+            </div>
+            <div class="actions">
+              <button id="exportBtn" type="button" class="primary-btn">Export monthly CSV</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Daily calendar</h2>
+              <span class="hint-inline">Tap any date to add or edit</span>
+            </div>
+            <div id="monthCalendar" class="calendar-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Selected month's milk entries</h2>
+            <div id="monthMilkRows" class="empty">No entries for this month.</div>
+          </div>
+
+          <div class="panel">
+            <h2>Selected month's payments</h2>
+            <div id="monthPaymentRows" class="empty">No payments for this month.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payments -->
+      <section id="subview-payments" class="subview-panel" hidden>
+        <div class="panel-stack">
+          <div class="panel">
+            <h2>Record a payment</h2>
+            <form id="paymentForm" novalidate>
+              <div class="grid2">
+                <div class="field">
+                  <label for="paymentDate">Payment date <span aria-hidden="true">*</span></label>
+                  <input id="paymentDate" name="paymentDate" type="date" required data-error="paymentDateError">
+                  <div id="paymentDateError" class="error-msg">
+                    <span role="img" aria-label="Error">⚠️</span> Choose a valid payment date.
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="paymentAmount">Amount paid (<span data-currency>₹</span>) <span aria-hidden="true">*</span></label>
+                  <input id="paymentAmount" name="paymentAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="e.g. 500" required enterkeyhint="next" data-error="paymentAmountError">
+                  <div id="paymentAmountError" class="error-msg">
+                    <span role="img" aria-label="Error">⚠️</span> Enter an amount greater than zero.
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="paymentNote">Notes (optional)</label>
+                <div class="chip-row" aria-label="Quick payment note presets">
+                  <button type="button" class="chip" data-note-preset="UPI">UPI</button>
+                  <button type="button" class="chip" data-note-preset="Cash">Cash</button>
+                  <button type="button" class="chip" data-note-preset="Bank transfer">Bank transfer</button>
+                </div>
+                <input id="paymentNote" name="paymentNote" type="text" maxlength="100" placeholder="Cash, UPI, etc." enterkeyhint="done">
+              </div>
+
+              <button type="submit" class="primary-btn full-width">Save payment</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Recent payments</h2>
+              <span class="pill" id="recentPaymentCount">0 payments</span>
+            </div>
+            <div id="recentPayments" class="empty">No payments recorded yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary -->
+      <section id="subview-summary" class="subview-panel" hidden>
+        <div class="panel-stack">
+          <div class="panel">
+            <h2>This month's summary</h2>
+            <div class="cards-grid">
+              <div class="stat-box">
+                <div class="kicker">This month's milk</div>
+                <div class="big" id="monthLitres">0.00 L</div>
+              </div>
+              <div class="stat-box">
+                <div class="kicker">This month's bill</div>
+                <div class="big" id="monthBill">₹0</div>
+              </div>
+              <div class="stat-box">
+                <div class="kicker">Paid this month</div>
+                <div class="big" id="monthPaid">₹0</div>
+              </div>
+              <div class="stat-box">
+                <div class="kicker">Month balance</div>
+                <div class="big" id="monthBalance">₹0</div>
+              </div>
+            </div>
+
+            <div id="overallStrip" class="overall-strip" hidden>
+              <span>All-time balance: <strong id="overallBalanceValue">₹0</strong></span>
+              <span class="overall-meta" id="overallBalanceHint"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      Data is saved offline on this device. Use Export Report regularly as a backup.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Export Report Modal -->
+  <dialog id="exportDialog" closedby="any" aria-labelledby="exportDialogTitle">
+    <form id="exportDialogForm" class="dialog-form">
+      <div class="dialog-head">
+        <h1 id="exportDialogTitle">Export monthly CSV</h1>
+        <button type="button" class="secondary icon-btn" data-close-dialog="exportDialog" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="field">
+        <label for="exportMonthInput">Select month</label>
+        <input id="exportMonthInput" name="exportMonth" type="month" required autofocus>
+      </div>
+      <div class="preview-bar" id="exportDialogSummary">0.00 L · Bill ₹0 · Paid ₹0</div>
+      <p class="note">Includes daily milk entries, payments, and monthly summary for Excel or Google Sheets.</p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-dialog="exportDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Download CSV</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit Day Modal -->
+  <dialog id="editDayDialog" closedby="any" aria-labelledby="editDayTitle">
+    <form id="editDayForm" class="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h1 id="editDayTitle">Edit milk entries</h1>
+        <button type="button" class="secondary icon-btn" data-close-dialog="editDayDialog" aria-label="Close dialog">✕</button>
+      </div>
+      <p id="editDayDateLabel" class="dialog-subtitle"></p>
+      <input type="hidden" id="editDayDate" name="editDayDate">
+
+      <div class="grid2">
+        <div class="field">
+          <label for="editMorningQty">Morning (L) <span aria-hidden="true">*</span></label>
+          <input id="editMorningQty" name="editMorningQty" type="number" inputmode="decimal" min="0" max="100" step="0.01" required autofocus data-error="editMorningError">
+          <div id="editMorningError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Enter 0 or more.
+          </div>
+        </div>
+        <div class="field">
+          <label for="editEveningQty">Evening (L) <span aria-hidden="true">*</span></label>
+          <input id="editEveningQty" name="editEveningQty" type="number" inputmode="decimal" min="0" max="100" step="0.01" required data-error="editEveningError">
+          <div id="editEveningError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Enter 0 or more.
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="editDayRate">Rate per litre (<span data-currency>₹</span>) <span aria-hidden="true">*</span></label>
+        <input id="editDayRate" name="editDayRate" type="number" inputmode="decimal" min="0.01" step="0.01" required data-error="editRateError">
+        <div id="editRateError" class="error-msg">
+          <span role="img" aria-label="Error">⚠️</span> Rate must be above 0.
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-dialog="editDayDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Save day</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit Payment Modal -->
+  <dialog id="editPaymentDialog" closedby="any" aria-labelledby="editPaymentTitle">
+    <form id="editPaymentForm" class="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h1 id="editPaymentTitle">Edit payment</h1>
+        <button type="button" class="secondary icon-btn" data-close-dialog="editPaymentDialog" aria-label="Close dialog">✕</button>
+      </div>
+      <input type="hidden" id="editPaymentId" name="editPaymentId">
+
+      <div class="grid2">
+        <div class="field">
+          <label for="editPaymentDate">Date <span aria-hidden="true">*</span></label>
+          <input id="editPaymentDate" name="editPaymentDate" type="date" required data-error="editPayDateError">
+          <div id="editPayDateError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Choose a valid date.
+          </div>
+        </div>
+        <div class="field">
+          <label for="editPaymentAmount">Amount (<span data-currency>₹</span>) <span aria-hidden="true">*</span></label>
+          <input id="editPaymentAmount" name="editPaymentAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required autofocus data-error="editPayAmtError">
+          <div id="editPayAmtError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Enter an amount above 0.
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="editPaymentNote">Notes</label>
+        <input id="editPaymentNote" name="editPaymentNote" type="text" maxlength="100" placeholder="Cash, UPI, etc.">
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-dialog="editPaymentDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Update payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <form id="settingsForm" class="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h1 id="settingsTitle">Tracker settings</h1>
+        <button type="button" class="secondary icon-btn" data-close-dialog="settingsDialog" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="settingRate">Milk rate per litre <span aria-hidden="true">*</span></label>
+          <input id="settingRate" name="settingRate" type="number" inputmode="decimal" min="0.01" step="0.01" required autofocus data-error="settingRateError">
+          <div id="settingRateError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Enter a rate above 0.
+          </div>
+        </div>
+        <div class="field">
+          <label for="settingCurrency">Currency symbol <span aria-hidden="true">*</span></label>
+          <input id="settingCurrency" name="settingCurrency" type="text" maxlength="4" required data-error="settingCurrencyError">
+          <div id="settingCurrencyError" class="error-msg">
+            <span role="img" aria-label="Error">⚠️</span> Enter a currency symbol.
+          </div>
+        </div>
+      </div>
+
+      <label class="checkbox-row" for="applyRateThisMonth">
+        <input type="checkbox" id="applyRateThisMonth" name="applyRateThisMonth">
+        <span>Also update this month's existing entries to this rate</span>
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-dialog="settingsDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog-form">
+      <h1 id="confirmTitle">Confirm action</h1>
+      <p id="confirmMessage" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="secondary" autofocus>Cancel</button>
+        <button type="submit" value="confirm" id="confirmActionBtn" class="danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

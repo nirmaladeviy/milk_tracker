@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1397da"/>
+      <stop offset="100%" stop-color="#064b8c"/>
+    </linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3f4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle glass highlight -->
+  <circle cx="150" cy="120" r="140" fill="#ffffff" opacity="0.08"/>
+  <!-- Milk bottle silhouette -->
+  <rect x="206" y="88" width="100" height="32" rx="12" fill="#b9e5ff"/>
+  <path d="M214 126 h84 l28 64 v196 a34 34 0 0 1 -34 34 h-72 a34 34 0 0 1 -34 -34 v-196 z" fill="url(#milk)"/>
+  <!-- Liquid wave band -->
+  <path d="M186 246 q35 -18 70 0 t70 0 v140 a34 34 0 0 1 -34 34 h-72 a34 34 0 0 1 -34 -34 z" fill="#ccebff" opacity="0.72"/>
+  <!-- Milk droplet accent -->
+  <path d="M256 268 c0 0 32 36 32 58 a32 32 0 1 1 -64 0 c0 -22 32 -58 32 -58 z" fill="#0878c9"/>
+</svg>

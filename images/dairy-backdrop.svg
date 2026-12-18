@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#359be8"/>
+      <stop offset="48%" stop-color="#89d2fc"/>
+      <stop offset="72%" stop-color="#c9edff"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ec950"/>
+      <stop offset="100%" stop-color="#53a434"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6dbb3f"/>
+      <stop offset="100%" stop-color="#3f8f24"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#73c542"/>
+      <stop offset="100%" stop-color="#3d8e22"/>
+    </linearGradient>
+    <linearGradient id="milkSplash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f3f9ff"/>
+      <stop offset="100%" stop-color="#dceeff"/>
+    </linearGradient>
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="900" height="1350" fill="url(#sky)"/>
+
+  <!-- Soft Fluffy Clouds -->
+  <g fill="#ffffff" opacity="0.82" filter="url(#softBlur)">
+    <ellipse cx="140" cy="250" rx="135" ry="48"/>
+    <ellipse cx="215" cy="235" rx="95" ry="52"/>
+    <ellipse cx="760" cy="210" rx="145" ry="54"/>
+    <ellipse cx="670" cy="230" rx="100" ry="44"/>
+    <ellipse cx="470" cy="360" rx="170" ry="46"/>
+  </g>
+
+  <!-- Upper-left leafy branch -->
+  <g opacity="0.92">
+    <path d="M-20 40 Q 95 75 185 20" stroke="#457a22" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M-10 85 Q 70 115 130 90" stroke="#4e8628" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="45" cy="45" rx="46" ry="22" transform="rotate(-24 45 45)" fill="#6ec43b"/>
+    <ellipse cx="115" cy="35" rx="44" ry="20" transform="rotate(14 115 35)" fill="#58ae2a"/>
+    <ellipse cx="170" cy="18" rx="38" ry="18" transform="rotate(-12 170 18)" fill="#7ed248"/>
+    <ellipse cx="72" cy="96" rx="42" ry="20" transform="rotate(28 72 96)" fill="#53a727"/>
+    <ellipse cx="132" cy="84" rx="36" ry="17" transform="rotate(-18 132 84)" fill="#76ca42"/>
+    <ellipse cx="22" cy="128" rx="38" ry="18" transform="rotate(15 22 128)" fill="#68bd36"/>
+  </g>
+
+  <!-- Rolling Hills -->
+  <path d="M0 780 Q 230 700 470 760 T 900 735 L 900 1350 L 0 1350 Z" fill="url(#hillFar)" opacity="0.9"/>
+  <path d="M0 845 Q 270 795 540 835 T 900 815 L 900 1350 L 0 1350 Z" fill="url(#hillMid)"/>
+
+  <!-- Distant Farmhouse Barn on the right -->
+  <g transform="translate(765, 760)" opacity="0.9">
+    <rect x="0" y="22" width="64" height="44" rx="2" fill="#f7f4ee"/>
+    <polygon points="-6,24 32,-6 70,24" fill="#b84a39"/>
+    <rect x="24" y="38" width="16" height="28" rx="2" fill="#7c3e2a"/>
+    <rect x="8" y="32" width="10" height="10" fill="#89c4e8"/>
+    <rect x="46" y="32" width="10" height="10" fill="#89c4e8"/>
+  </g>
+
+  <!-- Foreground Meadow -->
+  <path d="M0 940 Q 240 905 480 935 T 900 915 L 900 1350 L 0 1350 Z" fill="url(#meadow)"/>
+
+  <!-- Grass tufts & white daisies -->
+  <g fill="#53a929" opacity="0.8">
+    <path d="M30 1160 L 42 1080 L 56 1160 Z"/>
+    <path d="M55 1170 L 72 1095 L 86 1170 Z"/>
+    <path d="M815 1165 L 832 1085 L 848 1165 Z"/>
+    <path d="M845 1175 L 865 1105 L 882 1175 Z"/>
+  </g>
+
+  <!-- Creamy Milk Splash Wave at bottom + flying droplets -->
+  <g>
+    <!-- Left splash droplets -->
+    <path d="M18 1150 Q 4 1095 28 1072 Q 50 1102 44 1156 Z" fill="#ffffff"/>
+    <circle cx="38" cy="1032" r="10" fill="#ffffff"/>
+    <circle cx="72" cy="1064" r="7" fill="#ffffff"/>
+    <circle cx="14" cy="1010" r="6" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Right splash droplets -->
+    <path d="M852 1148 Q 846 1088 874 1060 Q 894 1098 880 1155 Z" fill="#ffffff"/>
+    <circle cx="855" cy="1026" r="10" fill="#ffffff"/>
+    <circle cx="822" cy="1062" r="7" fill="#ffffff"/>
+    <circle cx="884" cy="1002" r="6" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Main bottom milk splash wave -->
+    <path d="M0 1190 Q 70 1110 115 1178 Q 220 1245 450 1245 Q 680 1245 785 1178 Q 830 1110 900 1190 L 900 1350 L 0 1350 Z" fill="url(#milkSplash)"/>
+    <path d="M0 1242 Q 190 1290 450 1288 Q 710 1286 900 1240 L 900 1350 L 0 1350 Z" fill="#ffffff" opacity="0.72"/>
+  </g>
+</svg>

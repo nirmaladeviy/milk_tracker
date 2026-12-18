@@ -1,0 +1,14 @@
+{
+  "name": "milk_tracker",
+  "version": "1.0.0",
+  "description": "Installable Progressive Web App for daily household milk tracking, payments, and monthly reports.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
